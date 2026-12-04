@@ -1,11 +1,8 @@
-package vance.vearth.item;
+package vance.vearth.world.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
@@ -13,10 +10,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import vance.vearth.Project_vearth;
-import vance.vearth.block.ModBlocks;
+import vance.vearth.world.block.ModBlocks;
 import vance.vearth.resources.Identifier.ModBlockItemId;
 import vance.vearth.resources.Identifier.ModBlockItemIds;
 import vance.vearth.resources.Identifier.ModItemIds;
+import vance.vearth.world.fluid.ModFluids;
 
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -26,6 +24,13 @@ public class ModItems {
     public static final Item MOD_ICON_ITEM = registerItem(ModItemIds.MOD_ICON,
             (new Item.Properties())
     );
+
+    public static final Item LCL_BUCKET = registerItem(ModItemIds.LCL_BUCKET,
+            properties -> new BucketItem(ModFluids.LCL_STILL, properties),
+            new Item.Properties()
+                    .craftRemainder(Items.BUCKET)
+                    .stacksTo(1)
+            );
 
     public static final Item REGOLITH = registerBlock(ModBlockItemIds.REGOLITH, ModBlocks.REGOLITH);
     public static final Item OPEN_ECHOFLOWER = registerBlock(ModBlockItemIds.OPEN_ECHOFLOWER, ModBlocks.OPEN_ECHOFLOWER);
@@ -73,12 +78,12 @@ public class ModItems {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PROJECT_VEARTH_GROUP_KEY, PROJECT_VEARTH_GROUP);
 
         CreativeModeTabEvents.modifyOutputEvent(PROJECT_VEARTH_GROUP_KEY).register(fabricItemGroupEntries -> {
-            fabricItemGroupEntries.accept(ModItems.MOD_ICON_ITEM);
             fabricItemGroupEntries.accept(ModItems.REGOLITH);
             fabricItemGroupEntries.accept(ModItems.OPEN_ECHOFLOWER);
             fabricItemGroupEntries.accept(ModItems.CLOSED_ECHOFLOWER);
             fabricItemGroupEntries.accept(ModItems.ENDOSELENE_MYCELIUM);
             fabricItemGroupEntries.accept(ModItems.ENDOSELENE_HYPHAE);
+            fabricItemGroupEntries.accept(ModItems.LCL_BUCKET);
         });
     }
 

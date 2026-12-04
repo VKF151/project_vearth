@@ -6,13 +6,14 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vance.vearth.gravity.GravityModifiers;
+import vance.vearth.resources.gravity.GravityModifiers;
 import vance.vearth.world.dimension.ModDims;
 
 @Mixin({
@@ -22,7 +23,8 @@ import vance.vearth.world.dimension.ModDims;
         AbstractArrow.class,
         ThrowableProjectile.class,
         AbstractBoat.class,
-        AbstractMinecart.class
+        AbstractMinecart.class,
+        AbstractThrownPotion.class
 })
 public class EntityGravityMixin {
 

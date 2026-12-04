@@ -14,13 +14,14 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import vance.vearth.block.ModBlocks;
-import vance.vearth.components.ModComponents;
-import vance.vearth.gravity.GravityHandler;
-import vance.vearth.item.ModItems;
+import vance.vearth.world.block.ModBlocks;
+import vance.vearth.resources.components.ModComponents;
+import vance.vearth.resources.gravity.GravityHandler;
+import vance.vearth.world.item.ModItems;
 import vance.vearth.resources.registry.ModRegistries;
 import vance.vearth.world.ModGameRules;
 import vance.vearth.world.effects.ModMobEffects;
+import vance.vearth.world.item.crafting.SmithingRepairRecipe;
 import vance.vearth.world.item.crafting.SmithingSuitRecipe;
 import vance.vearth.world.item.equipment.spaceSuit.SuitDesigns;
 import vance.vearth.world.item.equipment.spaceSuit.SuitMaterials;
@@ -28,6 +29,9 @@ import vance.vearth.world.level.levelgen.feature.ModFeatures;
 
 public class Project_vearth implements ModInitializer {
 	public static final String MOD_ID = "project_vearth";
+	public static Identifier id(String name) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, name);
+	}
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
@@ -38,6 +42,7 @@ public class Project_vearth implements ModInitializer {
 		GravityHandler.register();
 		PoiHelper.register(Identifier.fromNamespaceAndPath(MOD_ID, "vearth_portal"), 0, 1, ModBlocks.OPEN_ECHOFLOWER);
 		RecipeSynchronization.synchronizeRecipeSerializer(SMITHING_SUIT_RECIPE_SERIALIZER);
+		RecipeSynchronization.synchronizeRecipeSerializer(SMITHING_REPAIR_RECIPE_SERIALIZER);
 		ModRegistries.initialize();
 		SuitDesigns.initialize();
 		SuitMaterials.initialize();
@@ -63,5 +68,15 @@ public class Project_vearth implements ModInitializer {
 			BuiltInRegistries.RECIPE_TYPE,
 			Identifier.fromNamespaceAndPath(MOD_ID, "smithing_suit"),
 			new RecipeType<SmithingSuitRecipe>() {}
+	);
+	public static final RecipeSerializer<SmithingRepairRecipe> SMITHING_REPAIR_RECIPE_SERIALIZER = Registry.register(
+			BuiltInRegistries.RECIPE_SERIALIZER,
+			Identifier.fromNamespaceAndPath(MOD_ID, "smithing_repair"),
+			new RecipeSerializer<>(SmithingRepairRecipe.MAP_CODEC, SmithingRepairRecipe.STREAM_CODEC)
+	);
+	public static final RecipeType<SmithingRepairRecipe> SMITHING_REPAIR_RECIPE_TYPE = Registry.register(
+			BuiltInRegistries.RECIPE_TYPE,
+			Identifier.fromNamespaceAndPath(MOD_ID, "smithing_repair"),
+			new RecipeType<SmithingRepairRecipe>() {}
 	);
 }

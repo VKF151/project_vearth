@@ -1,4 +1,4 @@
-package vance.vearth.components;
+package vance.vearth.resources.components;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;

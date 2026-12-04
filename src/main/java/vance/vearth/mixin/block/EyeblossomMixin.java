@@ -16,7 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import vance.vearth.block.ModBlocks;
+import vance.vearth.world.block.ModBlocks;
 
 @Mixin(EyeblossomBlock.class)
 public class EyeblossomMixin extends FlowerBlock {

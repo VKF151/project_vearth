@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.levelgen.Heightmap;
 import vance.vearth.Project_vearth;
-import vance.vearth.block.ModBlocks;
+import vance.vearth.world.block.ModBlocks;
 
 import java.util.Comparator;
 import java.util.Optional;

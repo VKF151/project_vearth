@@ -1,19 +1,26 @@
 package vance.vearth;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import vance.vearth.client.renderer.entity.armor.model.SpaceSuitArmorModel;
 import vance.vearth.client.renderer.entity.armor.model.SpaceSuitTankModel;
 import vance.vearth.client.renderer.entity.armor.model.SpaceSuitUnderArmorModel;
-import vance.vearth.components.ModComponents;
+import vance.vearth.resources.components.ModComponents;
+import vance.vearth.world.fluid.ModFluids;
 
 public class Project_vearthClient implements ClientModInitializer {
 
@@ -27,6 +34,17 @@ public class Project_vearthClient implements ClientModInitializer {
         });
 
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(Project_vearth.MOD_ID, "timer_before_chat"), this.timer());
+
+        FluidRenderingRegistry.register(
+                ModFluids.LCL_STILL,
+                ModFluids.LCL_FLOWING,
+                new FluidModel.Unbaked(
+                        new Material(Identifier.withDefaultNamespace("block/water_still")),
+                        new Material(Identifier.withDefaultNamespace("block/water_flow")),
+                        new Material(Identifier.withDefaultNamespace("block/water_overlay")),
+                        BlockTintSources.constant(ARGB.opaque(0xFF8800))
+                )
+        );
 
     }
 
@@ -42,7 +60,7 @@ public class Project_vearthClient implements ClientModInitializer {
     private HudElement timer() {
         return (graphics, deltaTracker) -> {
                 Player player = Minecraft.getInstance().player;
-                if (player == null || !player.getItemBySlot(EquipmentSlot.CHEST).has(ModComponents.RESPIRANT_STORAGE)) {
+                if (player == null || !player.getItemBySlot(EquipmentSlot.CHEST).has(ModComponents.RESPIRANT_STORAGE) || player.isSpectator()) {
                     return;
                 }
 
@@ -59,7 +77,7 @@ public class Project_vearthClient implements ClientModInitializer {
                 int respirantMinSecs = respirantSecsRemaining % 60;
                 String text = String.format("%d:%02d", respirantMinsRemaining, respirantMinSecs);
 
-                graphics.text(Minecraft.getInstance().font, text, screenCenter - 120, guiHeight - 15, color, false);
+                graphics.text(Minecraft.getInstance().font, text, screenCenter - 120, guiHeight - 30, color, false);
         };
     }
 

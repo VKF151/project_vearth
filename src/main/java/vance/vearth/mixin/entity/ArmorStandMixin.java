@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vance.vearth.components.ModComponents;
+import vance.vearth.resources.components.ModComponents;
 import vance.vearth.resources.Identifier.ModPotionIds;
 import vance.vearth.world.item.equipment.spaceSuit.RespirantStorage;
 

@@ -1,4 +1,4 @@
-package vance.vearth.block.custom;
+package vance.vearth.world.block.vearth;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
-import vance.vearth.block.ModBlocks;
+import vance.vearth.world.block.ModBlocks;
 import vance.vearth.world.level.block.EndoseleneBehaviour;
 import vance.vearth.world.level.block.EndoseleneSpreader;
 

@@ -14,5 +14,9 @@
   "item.project_vearth.endoselene_hyphae": "Endoselene Hyphae",
   "block.project_vearth.endoselene_hyphae": "Endoselene Hyphae",
   "effect.project_vearth.breath": "Instant Breath",
-  "item.minecraft.potion.effect.breath": "Potion of Instant Breath"
+  "item.minecraft.potion.effect.breath": "Potion of Instant Breath",
+  "item.minecraft.splash_potion.effect.breath": "Splash Potion of Instant Breath",
+  "item.minecraft.lingering_potion.effect.breath": "Lingering Potion of Instant Breath",
+  "item.minecraft.tipped_arrow.effect.breath": "Arrow of Breathing",
+  "item.project_vearth.lcl_bucket": "Bucket of LCL"
 }

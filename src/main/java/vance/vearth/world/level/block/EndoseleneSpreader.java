@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
-import vance.vearth.block.custom.EndoseleneHyphaeBlock;
+import vance.vearth.world.block.vearth.EndoseleneHyphaeBlock;
 
 public class EndoseleneSpreader {
     public static final int MAX_GROWTH_RATE_RADIUS = 24;

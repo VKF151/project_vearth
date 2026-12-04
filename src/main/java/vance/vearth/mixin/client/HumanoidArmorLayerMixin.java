@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vance.vearth.client.renderer.entity.armor.MaterialSuitRenderer;
-import vance.vearth.components.ModComponents;
+import vance.vearth.resources.components.ModComponents;
 import vance.vearth.client.LayerRenderState;
 
 import java.util.*;
@@ -54,11 +54,11 @@ public abstract class HumanoidArmorLayerMixin<S extends HumanoidRenderState, M e
             Equippable equippable = itemStack.get(DataComponents.EQUIPPABLE);
             EntityModelSet entityModelSet = Minecraft.getInstance().getEntityModels();
 
-            MaterialSuitRenderer suitRenderer = new MaterialSuitRenderer(Minecraft.getInstance().getPalettedTextureManager(), entityModelSet, slot);
+            MaterialSuitRenderer<S> suitRenderer = new MaterialSuitRenderer<>(Minecraft.getInstance().getPalettedTextureManager(), entityModelSet, slot);
 
 
             assert equippable != null;
-            suitRenderer.renderSuit(EquipmentClientInfo.LayerType.HUMANOID, equippable.assetId().orElseThrow(), (HumanoidModel<HumanoidRenderState>) model, state, itemStack, poseStack, submitNodeCollector, lightCoords, state.outlineColor, 1, slot);
+            suitRenderer.renderSuit(EquipmentClientInfo.LayerType.HUMANOID, equippable.assetId().orElseThrow(), model, state, itemStack, poseStack, submitNodeCollector, lightCoords, state.outlineColor, 1, slot);
         } else if (itemStack.has(ModComponents.ARMOR_LAYER)) {
                 submitNodeCollector.order(0).submitCustomGeometry(poseStack, RenderTypes.armorCutoutNoCull(Objects.requireNonNull(itemStack.get(ModComponents.ARMOR_LAYER))), layer);
         }

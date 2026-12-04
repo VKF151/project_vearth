@@ -17,7 +17,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vance.vearth.components.ModComponents;
+import vance.vearth.resources.Identifier.ModFluidTags;
+import vance.vearth.resources.components.ModComponents;
 import vance.vearth.world.dimension.ModDims;
 import vance.vearth.world.item.equipment.spaceSuit.RespirantStorage;
 
@@ -40,14 +41,14 @@ public abstract class EntityLifeSupportMixin extends Entity {
                 instance.setIsInPowderSnow(true);
                 instance.setTicksFrozen(Math.min(instance.getTicksRequiredToFreeze(), instance.getTicksFrozen() + 2));
             }
-            if (instance.level().dimension().equals(ModDims.VEARTH_KEY) && !suitHasOxygen(instance)) {
+            if (instance.level().dimension().equals(ModDims.VEARTH_KEY) && !suitHasOxygen(instance) && !isUnderLCL(instance)) {
                 instance.setAirSupply(decreaseAirSupplyFast(instance.getAirSupply()));
                 if (shouldTakeSuffocationDamage()) {
                     instance.setAirSupply(0);
                     level.broadcastEntityEvent(instance, (byte) 67);
                     instance.hurtServer(level, instance.damageSources().inWall(), 2.0F);
                 }
-            } else if (instance.level().dimension().equals(ModDims.VEARTH_KEY) && suitHasOxygen(instance) && chestStack.get(ModComponents.RESPIRANT_STORAGE) != null) {
+            } else if (instance.level().dimension().equals(ModDims.VEARTH_KEY) && suitHasOxygen(instance) && chestStack.get(ModComponents.RESPIRANT_STORAGE) != null && !isUnderLCL(instance)) {
                 decreaseSuitOxygen(instance, getSuitOxygen(instance));
             }
         }
@@ -67,7 +68,8 @@ public abstract class EntityLifeSupportMixin extends Entity {
         if (instance.isAlive() && !isCreativePlayer() && !instance.isSpectator() && instance.level() instanceof ServerLevel level) {
             if (this.isEyeInFluid(FluidTags.WATER)
                     && !level.getBlockState(BlockPos.containing(this.getX(), this.getEyeY(), this.getZ())).is(Blocks.BUBBLE_COLUMN)
-                    && suitHasOxygen(instance)) {
+                    && suitHasOxygen(instance)
+                    && !isUnderLCL(instance)) {
                 decreaseSuitOxygen(instance, getSuitOxygen(instance));
                 cir.setReturnValue(currentSupply);
             }
@@ -90,7 +92,7 @@ public abstract class EntityLifeSupportMixin extends Entity {
     }
     @Unique
     private static int getSuitOxygen(LivingEntity player) {
-        return player.getItemBySlot(EquipmentSlot.CHEST).get(ModComponents.RESPIRANT_STORAGE).respirantAmount();
+        return player.getItemBySlot(EquipmentSlot.CHEST).getOrDefault(ModComponents.RESPIRANT_STORAGE, new RespirantStorage(0, 0)).respirantAmount();
     }
 
     @Unique
@@ -129,13 +131,26 @@ public abstract class EntityLifeSupportMixin extends Entity {
     @Unique
     protected boolean shouldTakeSuffocationDamage() {
         LivingEntity instance = (LivingEntity) (Object) this;
-        return instance.getAirSupply() <= suffocationDamageThreshold;
+        return instance.getAirSupply() <= suffocationDamageThreshold && !isUnderLCL(instance);
     }
 
     @Unique
     public boolean isCreativePlayer() {
         LivingEntity instance = (LivingEntity) (Object) this;
         return instance instanceof Player player && player.getAbilities().instabuild;
+    }
+
+    @Unique
+    public boolean isUnderLCL(LivingEntity livingEntity) {
+        return livingEntity.isEyeInFluid(ModFluidTags.LCL);
+    }
+
+    @Inject(method = "canBreatheUnderwater", at = @At("HEAD"), cancellable = true)
+    void vearth$canBreatheUnderwater(CallbackInfoReturnable<Boolean> cir) {
+        LivingEntity instance = (LivingEntity) (Object) this;
+        if (isUnderLCL(instance)) {
+            cir.setReturnValue(true);
+        }
     }
 
 

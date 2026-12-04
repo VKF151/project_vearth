@@ -25,16 +25,17 @@ import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import org.jspecify.annotations.NonNull;
 import vance.vearth.client.renderer.entity.armor.model.SpaceSuitTankModel;
 import vance.vearth.client.renderer.entity.armor.model.SpaceSuitUnderArmorModel;
-import vance.vearth.components.ModComponents;
+import vance.vearth.resources.components.ModComponents;
 import vance.vearth.world.item.equipment.spaceSuit.SpaceSuit;
 import vance.vearth.world.item.equipment.spaceSuit.SuitDesign;
 
 import java.util.function.Function;
 
 @Environment(EnvType.CLIENT)
-public class MaterialSuitRenderer {
+public class MaterialSuitRenderer<S extends HumanoidRenderState> {
     private final Function<SuitTextureKey, PalettedTextureManager.Handle> suitTextureLookup;
     private final SpaceSuitUnderArmorModel<HumanoidRenderState> suitModel;
     private final SpaceSuitTankModel<HumanoidRenderState> tankModel;
@@ -42,15 +43,14 @@ public class MaterialSuitRenderer {
     public MaterialSuitRenderer(final PalettedTextureManager palettedTextures, EntityModelSet entityModelSet, EquipmentSlot slot) {
         this.suitModel = new SpaceSuitUnderArmorModel<>(entityModelSet.bakeLayer(SpaceSuitUnderArmorModel.MODEL_LAYERS.get(slot)));
         this.tankModel = new SpaceSuitTankModel<>(entityModelSet.bakeLayer(SpaceSuitTankModel.MODEL_LAYERS.get(slot)));
-        Function<LayerTextureKey, Identifier> layerTextureLookup = Util.memoize((key) -> key.layer.getTextureLocation(key.layerType));
         this.suitTextureLookup = Util.memoize((key) -> key.getOrPrepareTexture(palettedTextures));
     }
 
     public void renderSuit(
             final EquipmentClientInfo.LayerType layerType,
             final ResourceKey<EquipmentAsset> equipmentAssetId,
-            final HumanoidModel<HumanoidRenderState> model,
-            final HumanoidRenderState state,
+            final HumanoidModel<S> model,
+            final S state,
             final ItemStack stack,
             final PoseStack poseStack,
             final SubmitNodeCollector submitNodeCollector,
@@ -66,8 +66,8 @@ public class MaterialSuitRenderer {
             boolean renderShaderGlint = hasFoil && !hasSuit;
             int nextOrder = order;
             if (hasSuit) {
-                PalettedTextureManager.Handle suitTextureHandle = (PalettedTextureManager.Handle) this.suitTextureLookup.apply(new SuitTextureKey(suit, layerType, false));
-                PalettedTextureManager.Handle tankTextureHandle = (PalettedTextureManager.Handle) this.suitTextureLookup.apply(new SuitTextureKey(suit, layerType, true));
+                PalettedTextureManager.Handle suitTextureHandle = this.suitTextureLookup.apply(new SuitTextureKey(suit, layerType, false));
+                PalettedTextureManager.Handle tankTextureHandle = this.suitTextureLookup.apply(new SuitTextureKey(suit, layerType, true));
 
                 Identifier tankTextureLocation;
                 if (hasCape(state) && state instanceof AvatarRenderState playerState) {
@@ -123,7 +123,7 @@ public class MaterialSuitRenderer {
             final Identifier textureLocation = texture.withPath((path) -> "textures/" + path + ".png");
             return new PalettedTextureManager.Handle() {
                 @Override
-                public Identifier textureLocation() {
+                public @NonNull Identifier textureLocation() {
                     return textureLocation;
                 }
 

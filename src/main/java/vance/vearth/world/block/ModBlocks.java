@@ -1,4 +1,4 @@
-package vance.vearth.block;
+package vance.vearth.world.block;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,12 +9,14 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import vance.vearth.block.custom.EchoFlowerBlock;
-import vance.vearth.block.custom.EndoseleneHyphaeBlock;
-import vance.vearth.block.custom.EndoseleneMyceliumBlock;
-import vance.vearth.block.custom.VearthPortalBlock;
+import vance.vearth.resources.Identifier.ModBlockIds;
+import vance.vearth.world.block.vearth.EchoFlowerBlock;
+import vance.vearth.world.block.vearth.EndoseleneHyphaeBlock;
+import vance.vearth.world.block.vearth.EndoseleneMyceliumBlock;
+import vance.vearth.world.block.vearth.VearthPortalBlock;
 import vance.vearth.resources.Identifier.ModBlockItemId;
 import vance.vearth.resources.Identifier.ModBlockItemIds;
+import vance.vearth.world.fluid.ModFluids;
 
 import java.util.function.Function;
 
@@ -23,6 +25,9 @@ import static net.minecraft.world.level.block.Blocks.*;
 public class ModBlocks {
     private static Block register(final ModBlockItemId id, final Function<BlockBehaviour.Properties, Block> factory, final BlockBehaviour.Properties properties) {
         return register(id.block(), factory, properties);
+    }
+    private static Block registerBlock(final ResourceKey<Block> id, final Function<BlockBehaviour.Properties, Block> factory, final BlockBehaviour.Properties properties) {
+        return register(id, factory, properties);
     }
 
     public static Block register(final ResourceKey<Block> id, final Function<BlockBehaviour.Properties, Block> factory, final BlockBehaviour.Properties properties) {
@@ -88,6 +93,11 @@ public class ModBlocks {
                     .strength(0.2F)
                     .sound(SoundType.SCULK_VEIN)
                     .pushReaction(PushReaction.POPPED)
+    );
+
+    public static final Block LCL = registerBlock(ModBlockIds.LCL,
+            (properties) -> new LiquidBlock(ModFluids.LCL_STILL, properties),
+            BlockBehaviour.Properties.ofFullCopy(WATER)
     );
 
     public static void initialize() {}

@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import org.jspecify.annotations.Nullable;
-import vance.vearth.block.ModBlocks;
-import vance.vearth.block.custom.EndoseleneHyphaeBlock;
+import vance.vearth.world.block.ModBlocks;
+import vance.vearth.world.block.vearth.EndoseleneHyphaeBlock;
 
 import java.util.Collection;
 

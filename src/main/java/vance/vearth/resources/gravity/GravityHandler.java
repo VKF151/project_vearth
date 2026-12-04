@@ -1,4 +1,4 @@
-package vance.vearth.gravity;
+package vance.vearth.resources.gravity;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.world.entity.Entity;
@@ -9,6 +9,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import vance.vearth.world.dimension.ModDims;
 
 public class GravityHandler {

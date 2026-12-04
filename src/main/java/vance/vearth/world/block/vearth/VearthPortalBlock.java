@@ -1,4 +1,4 @@
-package vance.vearth.block.custom;
+package vance.vearth.world.block.vearth;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;

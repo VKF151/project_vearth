@@ -1,4 +1,4 @@
-package vance.vearth.item.equipment;
+package vance.vearth.world.item.equipment;
 
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.core.Registry;

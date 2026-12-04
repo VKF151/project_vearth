@@ -1,4 +1,4 @@
-package vance.vearth.item.equipment;
+package vance.vearth.world.item.equipment;
 
 import com.google.common.collect.Maps;
 import net.minecraft.world.item.equipment.ArmorMaterial;

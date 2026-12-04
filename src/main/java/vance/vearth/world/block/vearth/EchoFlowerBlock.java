@@ -1,4 +1,4 @@
-package vance.vearth.block.custom;
+package vance.vearth.world.block.vearth;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
@@ -44,14 +44,14 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
-import vance.vearth.block.ModBlocks;
+import vance.vearth.world.block.ModBlocks;
 import vance.vearth.world.dimension.ModDims;
 import vance.vearth.world.dimension.portal.VearthPortalForcer;
 
 import java.util.Objects;
 import java.util.Optional;
 
-import static vance.vearth.block.custom.VearthPortalBlock.AXIS;
+import static vance.vearth.world.block.vearth.VearthPortalBlock.AXIS;
 
 public class EchoFlowerBlock extends FlowerBlock implements Portal {
     private static final Logger LOGGER = LogUtils.getLogger();

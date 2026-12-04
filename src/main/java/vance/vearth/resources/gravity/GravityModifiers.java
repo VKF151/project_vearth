@@ -1,4 +1,4 @@
-package vance.vearth.gravity;
+package vance.vearth.resources.gravity;
 
 import net.minecraft.resources.Identifier;
 import vance.vearth.Project_vearth;

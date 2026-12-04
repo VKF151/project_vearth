@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import org.jspecify.annotations.NonNull;
-import vance.vearth.components.ModComponents;
+import vance.vearth.resources.components.ModComponents;
 import vance.vearth.world.item.equipment.spaceSuit.RespirantStorage;
 import vance.vearth.world.item.equipment.spaceSuit.SpaceSuit;
 import vance.vearth.world.item.equipment.spaceSuit.SuitDesign;
