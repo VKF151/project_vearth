@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -36,8 +35,7 @@ public class Project_vearthClient implements ClientModInitializer {
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(Project_vearth.MOD_ID, "timer_before_chat"), this.timer());
 
         FluidRenderingRegistry.register(
-                ModFluids.LCL_STILL,
-                ModFluids.LCL_FLOWING,
+                ModFluids.LCL,
                 new FluidModel.Unbaked(
                         new Material(Identifier.withDefaultNamespace("block/water_still")),
                         new Material(Identifier.withDefaultNamespace("block/water_flow")),
@@ -58,7 +56,7 @@ public class Project_vearthClient implements ClientModInitializer {
     }
 
     private HudElement timer() {
-        return (graphics, deltaTracker) -> {
+        return (graphics) -> {
                 Player player = Minecraft.getInstance().player;
                 if (player == null || !player.getItemBySlot(EquipmentSlot.CHEST).has(ModComponents.RESPIRANT_STORAGE) || player.isSpectator()) {
                     return;

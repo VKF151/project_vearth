@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -40,12 +41,12 @@ public class ModBlocks {
             .mapColor(MapColor.SAND)
             .instrument(NoteBlockInstrument.SNARE)
             .strength(0.5F)
-            .sound(SoundType.SAND));
+            .sound(BlockSoundSets.SAND));
 
     public static final Block VEARTH_PORTAL = register(
             ModBlockItemIds.VEARTH_PORTAL,
             VearthPortalBlock::new,
-            BlockBehaviour.Properties.of().noCollision().randomTicks().strength(-1.0F).sound(SoundType.GLASS).lightLevel(statex -> 11).pushReaction(PushReaction.IMMOVEABLE)
+            BlockBehaviour.Properties.of().noCollision().randomTicks().strength(-1.0F).sound(BlockSoundSets.GLASS).lightLevel(statex -> 11).pushReaction(PushReaction.IMMOVEABLE)
     );
 
     public static final Block OPEN_ECHOFLOWER = register(
@@ -55,7 +56,7 @@ public class ModBlocks {
                     .mapColor(CREAKING_HEART.defaultMapColor())
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .randomTicks()
                     .pushReaction(PushReaction.POPPED)
@@ -67,7 +68,7 @@ public class ModBlocks {
                     .mapColor(PALE_OAK_LEAVES.defaultMapColor())
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .randomTicks()
                     .pushReaction(PushReaction.POPPED)
@@ -80,7 +81,7 @@ public class ModBlocks {
     );
 
     public static final Block ENDOSELENE_MYCELIUM = register(
-            ModBlockItemIds.ENDOSELENE_MYCELIUM, EndoseleneMyceliumBlock::new, BlockBehaviour.Properties.of().strength(0.35F, 1.0F).sound(SoundType.SCULK)
+            ModBlockItemIds.ENDOSELENE_MYCELIUM, EndoseleneMyceliumBlock::new, BlockBehaviour.Properties.of().strength(0.35F, 1.0F).sound(BlockSoundSets.SCULK)
     );
 
     public static final Block ENDOSELENE_HYPHAE = register(
@@ -91,12 +92,12 @@ public class ModBlocks {
                     .forceSolidOn()
                     .noCollision()
                     .strength(0.2F)
-                    .sound(SoundType.SCULK_VEIN)
+                    .sound(BlockSoundSets.SCULK_VEIN)
                     .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block LCL = registerBlock(ModBlockIds.LCL,
-            (properties) -> new LiquidBlock(ModFluids.LCL_STILL, properties),
+            (properties) -> new LiquidBlock(ModFluids.LCL, properties),
             BlockBehaviour.Properties.ofFullCopy(WATER)
     );
 

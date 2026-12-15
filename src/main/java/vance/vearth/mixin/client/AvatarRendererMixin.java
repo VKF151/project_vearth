@@ -31,7 +31,7 @@ public class AvatarRendererMixin{
         super();
     }
 
-    @Inject(method = "renderHand", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "submitHand", at = @At("HEAD"), cancellable = true)
     private void renderSuitHand(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, Identifier skinTexture, ModelPart arm, boolean hasSleeve, CallbackInfo ci) {
         LocalPlayer player = Minecraft.getInstance().player;
         AvatarRenderer instance = (AvatarRenderer) (Object) this;

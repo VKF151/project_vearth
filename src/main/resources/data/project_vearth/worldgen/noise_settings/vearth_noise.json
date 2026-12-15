@@ -55,7 +55,6 @@
       "label": "PS"
     }
   ],
-  "default_block": "minecraft:smooth_basalt",
   "default_fluid": "minecraft:air",
   "disable_mob_generation": false,
   "legacy_random_source": false,

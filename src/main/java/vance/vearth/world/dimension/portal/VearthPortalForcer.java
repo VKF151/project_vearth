@@ -36,7 +36,7 @@ public class VearthPortalForcer {
         PoiManager poiManager = this.level.getPoiManager();
         int radius = toMoon ? 128 : 256;
         poiManager.ensureLoadedAndValid(this.level, approximateExitPos, radius);
-        return poiManager.getInSquare(type -> type.is(VEARTH_PORTAL), approximateExitPos, radius, PoiManager.Occupancy.ANY)
+        return poiManager.getInSquare(type -> type.value().is(ModBlocks.OPEN_ECHOFLOWER.defaultBlockState()), approximateExitPos, radius, PoiManager.Occupancy.ANY)
                 .map(PoiRecord::getPos)
                 .filter(worldBorder::isWithinBounds)
                 .min(Comparator.<BlockPos>comparingDouble(p -> p.distSqr(approximateExitPos)).thenComparingInt(Vec3i::getY));
@@ -105,7 +105,7 @@ public class VearthPortalForcer {
             }
 
             closestFullPosition = new BlockPos(
-                    origin.getX() - direction.getStepX(), Mth.clamp(origin.getY(), minStartY, maxStartY), origin.getZ() - direction.getStepZ()
+                    origin.getX() - direction.getStepX(), Math.clamp(origin.getY(), minStartY, maxStartY), origin.getZ() - direction.getStepZ()
             )
                     .immutable();
             closestFullPosition = worldBorder.clampToBounds(closestFullPosition);

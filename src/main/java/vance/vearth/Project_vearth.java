@@ -1,15 +1,20 @@
 package vance.vearth;
 
+import com.google.common.collect.ImmutableSet;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.slf4j.Logger;
@@ -17,6 +22,7 @@ import org.slf4j.LoggerFactory;
 import vance.vearth.world.block.ModBlocks;
 import vance.vearth.resources.components.ModComponents;
 import vance.vearth.resources.gravity.GravityHandler;
+import vance.vearth.world.fluid.ModFluids;
 import vance.vearth.world.item.ModItems;
 import vance.vearth.resources.registry.ModRegistries;
 import vance.vearth.world.ModGameRules;
@@ -33,6 +39,7 @@ public class Project_vearth implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, name);
 	}
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+	public static final Holder<PoiType> OPEN_ECHOFLOWER = PoiTypes.register(ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("open_echoflower")), ImmutableSet.copyOf(ModBlocks.OPEN_ECHOFLOWER.getStateDefinition().getPossibleStates()), 0, 1);
 
 	@Override
 	public void onInitialize() {
@@ -40,7 +47,6 @@ public class Project_vearth implements ModInitializer {
 		ModBlocks.initialize();
 		ModComponents.initialize();
 		GravityHandler.register();
-		PoiHelper.register(Identifier.fromNamespaceAndPath(MOD_ID, "vearth_portal"), 0, 1, ModBlocks.OPEN_ECHOFLOWER);
 		RecipeSynchronization.synchronizeRecipeSerializer(SMITHING_SUIT_RECIPE_SERIALIZER);
 		RecipeSynchronization.synchronizeRecipeSerializer(SMITHING_REPAIR_RECIPE_SERIALIZER);
 		ModRegistries.initialize();
@@ -49,6 +55,7 @@ public class Project_vearth implements ModInitializer {
 		ModFeatures.initialize();
 		ModMobEffects.initialize();
 		ModGameRules.initialize();
+		ModFluids.initialize();
 
 		ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipFlag, lines) -> {
 			if (stack.has(ModComponents.RESPIRANT_STORAGE)) {

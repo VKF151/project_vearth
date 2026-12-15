@@ -18,10 +18,10 @@ public class VearthFluidTagProvider extends FabricTagsProvider.FluidTagsProvider
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         builder(ModFluidTags.LCL)
-                .add(ModFluidIds.LCL_STILL)
-                .add(ModFluidIds.LCL_FLOWING);
-        builder(FluidTags.WATER)
-                .add(ModFluidIds.LCL_STILL)
-                .add(ModFluidIds.LCL_FLOWING);
+                .add(ModFluidIds.LCL);
+        builder(FluidTags.ENTITY_FLOATABLE)
+                .add(ModFluidIds.LCL);
+        builder(FluidTags.SWIMMABLE)
+                .add(ModFluidIds.LCL);
     }
 }

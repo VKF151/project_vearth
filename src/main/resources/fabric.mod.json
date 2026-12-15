@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
 	"id": "project_vearth",
-	"version": "0.0.7-26.3",
+	"version": "${version}",
 	"name": "project_vearth",
-	"description": "This is a mod about space and electricity!",
+	"description": "Adds a new dimension: Vearth",
 	"authors": [
 		"Vance"
 	],
@@ -28,8 +28,8 @@
 		"project_vearth.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": "~26.3",
+		"fabricloader": ">=0.20.1",
+		"minecraft": "26.4",
 		"java": ">=25",
 		"fabric-api": "*"
 	}

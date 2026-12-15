@@ -26,7 +26,7 @@ public class ModItems {
     );
 
     public static final Item LCL_BUCKET = registerItem(ModItemIds.LCL_BUCKET,
-            properties -> new BucketItem(ModFluids.LCL_STILL, properties),
+            properties -> new BucketItem(ModFluids.LCL, properties),
             new Item.Properties()
                     .craftRemainder(Items.BUCKET)
                     .stacksTo(1)

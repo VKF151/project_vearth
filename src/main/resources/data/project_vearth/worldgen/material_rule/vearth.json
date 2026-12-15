@@ -8,6 +8,10 @@
         "type": "minecraft:above_preliminary_surface"
       },
       "then_run": "project_vearth:vearth/surface"
+    },
+    {
+      "type": "minecraft:block",
+      "result_state": "minecraft:smooth_basalt"
     }
   ]
 }
