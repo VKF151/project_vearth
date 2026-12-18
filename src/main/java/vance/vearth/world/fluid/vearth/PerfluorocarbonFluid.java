@@ -93,4 +93,9 @@ public class PerfluorocarbonFluid extends FlowingFluid {
     public boolean canEntitySprintInFluid(LivingEntity entity) {
         return true;
     }
+
+    @Override
+    public boolean canEntityDrownInFluid(LivingEntity entity) {
+        return false;
+    }
 }

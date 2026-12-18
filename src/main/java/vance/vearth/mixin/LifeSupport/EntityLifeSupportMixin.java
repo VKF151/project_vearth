@@ -68,8 +68,7 @@ public abstract class EntityLifeSupportMixin extends Entity {
         if (instance.isAlive() && !isCreativePlayer() && !instance.isSpectator() && instance.level() instanceof ServerLevel level) {
             if (this.isEyeInFluid(FluidTags.WATER)
                     && !level.getBlockState(BlockPos.containing(this.getX(), this.getEyeY(), this.getZ())).is(Blocks.BUBBLE_COLUMN)
-                    && suitHasOxygen(instance)
-                    && !isUnderLCL(instance)) {
+                    && suitHasOxygen(instance)) {
                 decreaseSuitOxygen(instance, getSuitOxygen(instance));
                 cir.setReturnValue(currentSupply);
             }
@@ -143,14 +142,6 @@ public abstract class EntityLifeSupportMixin extends Entity {
     @Unique
     public boolean isUnderLCL(LivingEntity livingEntity) {
         return livingEntity.isEyeInFluid(ModFluidTags.LCL);
-    }
-
-    @Inject(method = "canBreatheUnderwater", at = @At("HEAD"), cancellable = true)
-    void vearth$canBreatheUnderwater(CallbackInfoReturnable<Boolean> cir) {
-        LivingEntity instance = (LivingEntity) (Object) this;
-        if (isUnderLCL(instance)) {
-            cir.setReturnValue(true);
-        }
     }
 
 
